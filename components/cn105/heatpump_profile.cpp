@@ -189,6 +189,10 @@ void HeatPumpProfile::decode_status() {
     hp_.nonResponseCounter = 0;
     {
         receivedStatus.operating = hp_.data[4];
+        // Some indoor units report 0 Hz even when the operating flag is set.
+        if (hp_.operating_binary_sensor_ != nullptr) {
+            hp_.operating_binary_sensor_->publish_state(receivedStatus.operating);
+        }
         // Some models (e.g. PAA/PUZ combo) report noise on this byte while not operating; set report_when_idle false to
         // force the frequency to 0 whenever this unit is not operating. For multi-head systems, it may be useful to report
         // compressor frequency because they share an outdoor compressor which may be running even when this indoor unit is not.
