@@ -719,6 +719,7 @@ CONFIG_SCHEMA = (
             # Set to "never" to disable auto-passthrough.
             cv.Optional(CONF_PAC_PASSTHROUGH_SWITCH): PAC_PASSTHROUGH_SWITCH_SCHEMA,
             cv.Optional(CONF_PAC_DISCONNECT_SWITCH): PAC_DISCONNECT_SWITCH_SCHEMA,
+            cv.Optional("operating_binary_sensor"): binary_sensor.binary_sensor_schema(binary_sensor.BinarySensor),
             cv.Optional(CONF_PAC_PASSTHROUGH_SENSOR): PAC_PASSTHROUGH_SENSOR_SCHEMA,
             cv.Optional(CONF_PAC_PASSTHROUGH_TIMEOUT): cv.update_interval,
             cv.Optional(CONF_PAC_BLOCK_FUNCTIONS_SET): cv.boolean,
@@ -1079,6 +1080,10 @@ def to_code(config):
         # registered so its setup() applies restore_mode
         yield cg.register_component(pac_disconnect_switch, config[CONF_PAC_DISCONNECT_SWITCH])
         cg.add(var.set_pac_disconnect_switch(pac_disconnect_switch))
+
+    if "operating_binary_sensor" in config:
+        operating = yield binary_sensor.new_binary_sensor(config["operating_binary_sensor"])
+        cg.add(var.set_operating_binary_sensor(operating))
 
     if CONF_PAC_PASSTHROUGH_SENSOR in config:
         pac_passthrough_sensor = yield binary_sensor.new_binary_sensor(config[CONF_PAC_PASSTHROUGH_SENSOR])
