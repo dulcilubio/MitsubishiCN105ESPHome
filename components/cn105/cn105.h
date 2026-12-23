@@ -91,6 +91,7 @@ namespace esphome {
         void set_kwh_sensor(esphome::sensor::Sensor* kwh_sensor);
         void set_runtime_hours_sensor(esphome::sensor::Sensor* runtime_hours_sensor);
         void set_outside_air_temperature_sensor(esphome::sensor::Sensor* outside_air_temperature_sensor);
+        void set_operating_binary_sensor(binary_sensor::BinarySensor *sensor) { operating_binary_sensor_ = sensor; }
         void set_isee_sensor(esphome::binary_sensor::BinarySensor* iSee_sensor);
         void set_stage_sensor(esphome::text_sensor::TextSensor* Stage_sensor);
         void set_use_stage_for_operating_status(bool value);
@@ -136,6 +137,7 @@ namespace esphome {
         void set_pac_passthrough_sensor(esphome::binary_sensor::BinarySensor* sensor);
 
         //sensor::Sensor* compressor_frequency_sensor;
+        binary_sensor::BinarySensor* operating_binary_sensor_ = nullptr;
         binary_sensor::BinarySensor* iSee_sensor_ = nullptr;
         binary_sensor::BinarySensor* remote_temp_sensor_ = nullptr;
         float remote_temp_margin_ = 0.4f;
