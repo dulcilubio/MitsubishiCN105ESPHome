@@ -182,7 +182,9 @@ void HeatPumpProfile::decode_status() {
     //            if the counter extends to other bytes.
     // ?? = unknown bytes that appear to have a fixed/constant value
     heatpumpStatus receivedStatus{};
-    ESP_LOGD("Decoder", "[0x06 is status]");
+    ESP_LOGD("Decoder", "0x06 op=%u raw_hz=%u power_raw=%u tail=%02X %02X %02X %02X %02X %02X %02X",
+             hp_.data[4], hp_.data[3], (hp_.data[5] << 8) | hp_.data[6],
+             hp_.data[9], hp_.data[10], hp_.data[11], hp_.data[12], hp_.data[13], hp_.data[14], hp_.data[15]);
     //hp_.last_received_packet_sensor->publish_state("0x62-> 0x06: Data -> Heatpump Status");
 
     // reset counter (because a reply indicates it is connected)
